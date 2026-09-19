@@ -25,8 +25,32 @@
             <a target="_blank"
                 href="https://www.instagram.com/dimasranggasetyawibowo?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw=="> <i
                     class="fa-brands fa-instagram"></i>Instagram</a>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Turn on dark mode"
+                aria-pressed="false">
+                <i class="fa-solid fa-moon"></i>
+            </button>
         </div>
     </nav>
+
+    <!-- Sticky note navigation -->
+    <aside class="sticky-sidebar" aria-label="Portfolio sections">
+        <a class="sticky-note note-yellow" href="#hero">
+            <span class="note-title"><i class="fa-solid fa-house"></i> About</span>
+            <span class="note-description">Get to know me, my background, and the kind of developer I am.</span>
+        </a>
+        <a class="sticky-note note-blue" href="#Skills">
+            <span class="note-title"><i class="fa-solid fa-code"></i> Skills</span>
+            <span class="note-description">My skills and the tools I have learned and mastered.</span>
+        </a>
+        <a class="sticky-note note-pink" href="#Testimoni">
+            <span class="note-title"><i class="fa-solid fa-pencil"></i>Testimony</span>
+            <span class="note-description">See what people say about my work and collaboration.</span>
+        </a>
+        <a class="sticky-note note-green" href="#contact">
+            <span class="note-title"><i class="fa-solid fa-phone"></i> Contact</span>
+            <span class="note-description">Send me a message to discuss an idea or project together.</span>
+        </a>
+    </aside>
 
     <!-- hero section -->
     <section id="hero">
@@ -146,7 +170,7 @@
       <section id="contact">
         <div class="contact-header">
             <p>Contact</p>
-            <h2>Let’s work together</h2>
+            <h2>Let's work together</h2>
         </div>
 
         <div class="contact-box">
@@ -208,7 +232,32 @@
             </form>
         </div>
       </section>
-      
+
+      <script>
+        const themeToggle = document.querySelector('#theme-toggle');
+        const savedTheme = localStorage.getItem('theme');
+
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+        }
+
+        function updateThemeToggle() {
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            themeToggle.setAttribute('aria-pressed', isDarkMode);
+            themeToggle.setAttribute('aria-label', isDarkMode ? 'Turn off dark mode' : 'Turn on dark mode');
+            themeToggle.innerHTML = isDarkMode
+                ? '<i class="fa-solid fa-sun"></i>'
+                : '<i class="fa-solid fa-moon"></i>';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isDarkMode = document.body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+            updateThemeToggle();
+        });
+
+        updateThemeToggle();
+      </script>
 </body>
 
 </html>

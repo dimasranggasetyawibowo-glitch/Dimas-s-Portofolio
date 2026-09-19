@@ -12,6 +12,9 @@ body {
     margin: 0;
     padding: 0;
     font-family: "Noto Sans", sans-serif;
+    color: #111827;
+    background-color: #ffffff;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 html {
@@ -38,6 +41,177 @@ nav {
 .menu a:hover {
     color: rgb(255, 255, 255);
     background-color: black;
+}
+
+.theme-toggle {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #111827;
+    border-radius: 50%;
+    background: transparent;
+    color: #111827;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+    background-color: #111827;
+    color: #ffffff;
+    transform: rotate(15deg);
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid #5f9ea0;
+    outline-offset: 3px;
+}
+
+/* Sticky note navigation */
+.sticky-sidebar {
+    position: fixed;
+    z-index: 10;
+    top: 50%;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    transform: translateY(-50%);
+}
+
+.sticky-note {
+    width: 100px;
+    min-height: 52px;
+    padding: 0.7rem 0.65rem;
+    color: #1f2937;
+    text-decoration: none;
+    border-radius: 0 0.4rem 0.4rem 0;
+    box-shadow: 3px 4px 10px rgba(15, 23, 42, 0.18);
+    transform: rotate(-2deg) translateX(-8px);
+    transition: width 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sticky-note:nth-child(even) {
+    transform: rotate(2deg) translateX(-8px);
+}
+
+.sticky-note:hover,
+.sticky-note:focus-visible {
+    width: 220px;
+    transform: rotate(0) translateX(0);
+    box-shadow: 5px 7px 14px rgba(15, 23, 42, 0.24);
+}
+
+.sticky-note:focus-visible {
+    outline: 3px solid #1f2937;
+    outline-offset: 2px;
+}
+
+.note-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 800;
+}
+
+.note-description {
+    display: block;
+    max-height: 0;
+    margin-top: 0;
+    overflow: hidden;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    opacity: 0;
+    transition: max-height 0.25s ease, margin-top 0.25s ease, opacity 0.2s ease;
+}
+
+.sticky-note:hover .note-description,
+.sticky-note:focus-visible .note-description {
+    max-height: 5rem;
+    margin-top: 0.5rem;
+    opacity: 1;
+}
+
+.note-yellow {
+    background: #c1c4d8;
+    font-size: small;
+}
+
+.note-blue {
+    background: #c1c4d8;
+    font-size: small;
+}
+
+.note-pink {
+    background: #c1c4d8;
+    font-size: small;
+}
+
+.note-green {
+    background: #c1c4d8;
+    font-size: small;
+}
+
+/* Dark mode */
+body.dark-mode {
+    color: #e5e7eb;
+    background-color: #111827;
+}
+
+body.dark-mode nav {
+    background-color: #263449;
+}
+
+body.dark-mode .menu a,
+body.dark-mode .theme-toggle {
+    color: #e5e7eb;
+    border-color: #e5e7eb;
+}
+
+body.dark-mode .menu a:hover,
+body.dark-mode .theme-toggle:hover,
+body.dark-mode .theme-toggle:focus-visible {
+    color: #111827;
+    background-color: #e5e7eb;
+}
+
+body.dark-mode #Skills {
+    background-color: #293744;
+}
+
+body.dark-mode .Item,
+body.dark-mode .Testimoni-card,
+body.dark-mode .contact-box {
+    background-color: #1f2937;
+    color: #e5e7eb;
+}
+
+body.dark-mode .Profile-info .Message,
+body.dark-mode .contact-header p,
+body.dark-mode .Testimoni-Header p {
+    color: #cbd5e1;
+}
+
+body.dark-mode #contact {
+    background-color: #172334;
+}
+
+body.dark-mode .contact-form,
+body.dark-mode .info-item {
+    background-color: #263449;
+    border-color: #3b4a60;
+}
+
+body.dark-mode .field label,
+body.dark-mode .info-item span {
+    color: #cbd5e1;
+}
+
+body.dark-mode .field input,
+body.dark-mode .field textarea {
+    background-color: #111827;
+    border-color: #4b5563;
+    color: #e5e7eb;
 }
 
 /* hero style */
@@ -358,8 +532,32 @@ nav {
     opacity: 0.95;
 }
 
+
+
 /* Style for tabs and phones */
 @media screen and (max-width: 958px) {
+    .sticky-sidebar {
+        position: static;
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        padding: 1rem;
+        transform: none;
+    }
+
+    .sticky-note,
+    .sticky-note:nth-child(even) {
+        width: 118px;
+        min-height: 48px;
+        transform: rotate(0);
+    }
+
+    .sticky-note:hover,
+    .sticky-note:focus-visible {
+        width: 168px;
+    }
+
     nav {
         flex-direction: column;
         padding: 1rem;
